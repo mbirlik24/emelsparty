@@ -255,22 +255,34 @@ function applyState(data) {
 
 function renderHeader(data) {
   const { settings } = data;
-  document.title = `${settings.title} — Yılbaşı Hediye Çekilişi`;
+  document.title = settings.title || "Emel's Christmas Party";
   els.partyTitle.textContent = settings.title;
-  els.partySubtitle.textContent = settings.subtitle;
+
+  if (els.partySubtitle) {
+    els.partySubtitle.textContent = settings.subtitle || '';
+    els.partySubtitle.classList.toggle('hidden', !settings.subtitle);
+  }
+
+  const hasDate = Boolean(settings.partyDate);
+  const hasLoc = Boolean(settings.location);
+  const hasBudget = Boolean(settings.budget);
 
   els.metaDate.textContent = settings.partyDate || '';
   els.metaLocation.textContent = settings.location || '';
-  els.metaBudget.textContent = settings.budget || '';
+  els.metaBudget.textContent = settings.budget ? `Bütçe: ${settings.budget}` : '';
 
-  els.metaDateWrap.classList.toggle('hidden', !settings.partyDate);
-  els.metaLocationWrap.classList.toggle('hidden', !settings.location);
-  els.metaBudgetWrap.classList.toggle('hidden', !settings.budget);
+  els.metaDateWrap.classList.toggle('hidden', !hasDate);
+  els.metaLocationWrap.classList.toggle('hidden', !hasLoc);
+  els.metaBudgetWrap.classList.toggle('hidden', !hasBudget);
 
-  if (els.statusPill && els.statusPillText) {
-    const isDrawn = data.status === 'drawn';
-    els.statusPill.classList.toggle('is-drawn', isDrawn);
-    els.statusPillText.textContent = isDrawn ? 'Çekiliş Tamamlandı' : 'Kayıtlar Açık';
+  const sep1 = document.getElementById('meta-sep-1');
+  const sep2 = document.getElementById('meta-sep-2');
+  if (sep1) sep1.classList.toggle('hidden', !(hasDate && (hasLoc || hasBudget)));
+  if (sep2) sep2.classList.toggle('hidden', !(hasLoc && hasBudget));
+
+  const metaContainer = document.getElementById('party-meta');
+  if (metaContainer) {
+    metaContainer.classList.toggle('hidden', !(hasDate || hasLoc || hasBudget));
   }
 }
 
@@ -282,12 +294,6 @@ function renderCountdownView(data) {
     'hidden',
     data.drawPendingReason !== 'need_more_participants'
   );
-
-  if (!isDrawn && data.settings.drawAt) {
-    els.countdownTargetNote.innerHTML = `Çekiliş Zamanı: <strong>${formatTurkishDateTime(
-      data.settings.drawAt
-    )}</strong>`;
-  }
 }
 
 function renderPrimaryStage(data) {
@@ -299,13 +305,12 @@ function renderPrimaryStage(data) {
   els.viewPinLogin.classList.add('hidden');
   els.viewRevealStage.classList.add('hidden');
 
-  // Always keep login participant dropdown updated without disturbing selection
   syncLoginNameOptions(data.participants);
 
   if (!isDrawn) {
     if (me) {
       els.viewWaitingPass.classList.remove('hidden');
-      els.passGreeting.textContent = `Listedesin, ${me.name}!`;
+      els.passGreeting.textContent = `Hoş geldin, ${me.name}!`;
       if (me.wishHint) {
         els.passWishText.textContent = me.wishHint;
         els.passWishWrap.classList.remove('hidden');
@@ -314,9 +319,7 @@ function renderPrimaryStage(data) {
       }
     } else if (appState.wantsPinLoginBeforeDraw) {
       els.viewPinLogin.classList.remove('hidden');
-      els.loginCardTitle.textContent = 'PIN Kodunla Giriş Yap';
-      els.loginCardDesc.textContent =
-        'Daha önce başka bir cihazdan katıldıysan ismini ve PIN kodunu girerek bu cihazı eşleştirebilirsin.';
+      els.loginCardTitle.textContent = 'Giriş Yap';
       els.loginSubmitLabel.textContent = 'Giriş Yap';
       els.backToJoinWrap.classList.remove('hidden');
     } else {
@@ -325,11 +328,9 @@ function renderPrimaryStage(data) {
     return;
   }
 
-  // Status is DRAWN
   if (me && me.assignment) {
     els.viewRevealStage.classList.remove('hidden');
-    els.envelopeGreeting.textContent = `Sevgili ${me.name}, sana özel zarfın hazır`;
-    els.letterpressFor.textContent = `${me.name} için gizli yılbaşı eşleşmesi`;
+    els.envelopeGreeting.textContent = `${me.name}, zarfın hazır!`;
     els.recipientName.textContent = me.assignment.name;
 
     if (me.assignment.wishHint) {
@@ -342,15 +343,14 @@ function renderPrimaryStage(data) {
     const metaParts = [];
     if (data.settings.budget) metaParts.push(`Bütçe: ${data.settings.budget}`);
     if (data.settings.partyDate) metaParts.push(data.settings.partyDate);
-    els.letterpressMeta.textContent = metaParts.join('  ·  ');
+    els.letterpressMeta.textContent = metaParts.join(' · ');
+    els.letterpressMeta.classList.toggle('hidden', metaParts.length === 0);
 
     els.envelopeClosed.classList.toggle('hidden', appState.isEnvelopeOpened);
     els.envelopeOpened.classList.toggle('hidden', !appState.isEnvelopeOpened);
   } else {
     els.viewPinLogin.classList.remove('hidden');
-    els.loginCardTitle.textContent = 'Kendi Zarfını Aç';
-    els.loginCardDesc.textContent =
-      'Listeden kendi ismini seç ve belirlediğin PIN kodunu gir. Yalnızca senin hediye alacağın kişi görünecek.';
+    els.loginCardTitle.textContent = 'Zarfını Aç';
     els.loginSubmitLabel.textContent = 'Zarfımı Aç';
     els.backToJoinWrap.classList.add('hidden');
   }
@@ -391,11 +391,7 @@ function syncLoginNameOptions(participants) {
 let lastLobbySignature = '';
 function renderParticipantLobby(data) {
   const count = data.participants.length;
-  els.participantCountBadge.textContent = `${count} kişi`;
-  els.lobbyNote.textContent =
-    data.status === 'drawn'
-      ? 'Çekiliş tamamlandı — herkes yalnızca kendi hediye alacağı kişiyi görebilir.'
-      : 'Süre dolana kadar yalnızca katılan arkadaşlarının isimleri görünür.';
+  els.participantCountBadge.textContent = `${count}`;
 
   const meId = data.me?.id || '';
   const signature = `${meId}|${data.participants.map((p) => `${p.id}:${p.name}`).join(',')}`;
@@ -410,21 +406,14 @@ function renderParticipantLobby(data) {
     const isMe = p.id === meId;
     li.className = isMe ? 'participant-chip is-me' : 'participant-chip';
 
-    const monogram = document.createElement('span');
-    monogram.className = 'participant-monogram';
-    monogram.setAttribute('aria-hidden', 'true');
-    monogram.textContent = (p.name || '?').trim().charAt(0).toLocaleUpperCase('tr-TR');
-    li.appendChild(monogram);
-
     const nameSpan = document.createElement('span');
-    nameSpan.className = 'participant-name-text';
     nameSpan.textContent = p.name;
     li.appendChild(nameSpan);
 
     if (isMe) {
       const tag = document.createElement('span');
       tag.className = 'participant-me-tag';
-      tag.textContent = 'Sen';
+      tag.textContent = '(Sen)';
       li.appendChild(tag);
     }
 

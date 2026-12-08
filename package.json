@@ -1,0 +1,13 @@
+{
+  "name": "emelsparty",
+  "version": "1.0.0",
+  "description": "Emel's Christmas Party — Online Yılbaşı & Noel Hediye Çekilişi",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}

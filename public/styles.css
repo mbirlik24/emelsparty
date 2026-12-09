@@ -12,43 +12,45 @@
    ========================================================================== */
 
 :root {
-  /* B4 Dark Mode Flat Palette */
-  --bg-page: #131209;
-  --bg-surface: #181818;
-  --bg-elevated: #1f1f1f;
-  --bg-hover: #272727;
-  --bg-border: #272727;
-  --bg-border-strong: #313131;
+  /* Vibrant Festive Noel Palette */
+  --bg-page: #07291e;
+  --bg-surface: #0d3b2c;
+  --bg-elevated: #124a38;
+  --bg-hover: #185c46;
+  --bg-border: #1e6b52;
+  --bg-border-strong: #298466;
 
   /* Text Hierarchy */
   --text-primary: #ffffff;
-  --text-secondary: #a1a1a1;
-  --text-muted: #737373;
+  --text-secondary: #c7efe0;
+  --text-muted: #82bfa9;
 
-  /* Festive Accents (Flat, No Background Gradients) */
-  --accent-crimson: #c92a3e;
-  --accent-crimson-hover: #dc354a;
-  --accent-gold: #e5c07b;
+  /* Vibrant Festive Accents */
+  --accent-crimson: #e63946;
+  --accent-crimson-hover: #ff4d5a;
+  --accent-gold: #ffd166;
+  --accent-mint: #4adea8;
 
   /* Unwrapped Paper Card */
-  --paper-bg: #faf6ee;
-  --paper-border: #e6dcc8;
-  --paper-ink: #181818;
-  --paper-muted: #5c5c5c;
+  --paper-bg: #fffdf7;
+  --paper-border: #f3d999;
+  --paper-ink: #0d2b20;
+  --paper-muted: #4d6b60;
 
-  /* Feedback (Flat) */
-  --danger-bg: #2a1417;
-  --danger-border: #5a222a;
-  --danger-text: #f5a3ad;
-  --warning-bg: #262011;
-  --warning-border: #4d3e1c;
-  --warning-text: #ebd08c;
-  --success-bg: #12261d;
-  --success-border: #234c39;
-  --success-text: #96e0bc;
+  /* Feedback */
+  --danger-bg: #3b131a;
+  --danger-border: #e63946;
+  --danger-text: #ffc2c7;
+  --warning-bg: #382c0e;
+  --warning-border: #ffd166;
+  --warning-text: #ffe5a3;
+  --success-bg: #0c3d2c;
+  --success-border: #4adea8;
+  --success-text: #a7f5d5;
 
-  /* B1 Font (Single Typeface: Manrope) */
-  --font-sans: 'Manrope', sans-serif;
+  /* Fonts: Baloo 2 (playful chunky display) + Bricolage Grotesque (vibrant geometric UI) */
+  --font-display: 'Baloo 2', sans-serif;
+  --font-sans: 'Bricolage Grotesque', sans-serif;
 
   /* B2 Spacing Tokens */
   --sp-0: 0px;
@@ -68,15 +70,15 @@
   /* B3 Radii */
   --radius-sm: 6px;
   --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
   --radius-2xl: 24px;
   --radius-full: 9999px;
 
   /* B7 Motion */
   --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-hover: 300ms;
-  --dur-layout: 500ms;
+  --dur-hover: 260ms;
+  --dur-layout: 480ms;
 }
 
 *,
@@ -104,38 +106,42 @@ body {
 }
 
 /* ==========================================================================
-   B1 Named Text Styles (Tailwind Scale Steps Only, No Italics, Cap 600)
+   Named Text Styles
    ========================================================================== */
 
 .heading-1 {
+  font-family: var(--font-display);
   font-size: 3.75rem;
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-.heading-3 {
-  font-size: 2.25rem;
-  line-height: 2.5rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.heading-4 {
-  font-size: 1.875rem;
-  line-height: 2.25rem;
-  font-weight: 600;
+  line-height: 1.05;
+  font-weight: 800;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
+.heading-3 {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.heading-4 {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
 .heading-5 {
+  font-family: var(--font-display);
   font-size: 1.5rem;
   line-height: 2rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -266,7 +272,7 @@ body {
   gap: var(--sp-75);
   padding: var(--sp-75);
   border-radius: var(--radius-full);
-  background-color: rgba(24, 24, 24, 0.76);
+  background-color: rgba(13, 59, 44, 0.84);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--bg-border);
@@ -363,8 +369,7 @@ body {
 .hero-title {
   margin: 0;
   max-width: 680px;
-  /* B5: Left-to-right text gradient (#FFFFFF -> #9B9B9B), the ONLY gradient used */
-  background: linear-gradient(90deg, #ffffff 0%, #9b9b9b 100%);
+  background: linear-gradient(90deg, #ffffff 0%, #ffd166 55%, #4adea8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -436,11 +441,11 @@ body {
 
 .time-value {
   display: block;
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: 2.25rem;
   line-height: 2.5rem;
-  font-weight: 600;
-  color: var(--text-primary);
+  font-weight: 700;
+  color: var(--accent-gold);
   font-variant-numeric: tabular-nums;
 }
 

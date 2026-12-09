@@ -47,9 +47,8 @@
   --success-border: #234c39;
   --success-text: #96e0bc;
 
-  /* B1 Fonts */
+  /* B1 Font (Single Typeface: Manrope) */
   --font-sans: 'Manrope', sans-serif;
-  --font-mono: 'Geist Mono', monospace;
 
   /* B2 Spacing Tokens */
   --sp-0: 0px;
@@ -437,7 +436,7 @@ body {
 
 .time-value {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 2.25rem;
   line-height: 2.5rem;
   font-weight: 600;
@@ -599,7 +598,8 @@ select option {
 }
 
 .pin-input {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.2em;
   padding-right: var(--sp-600);
 }
@@ -938,7 +938,7 @@ select option {
   background-color: var(--bg-elevated);
   border: 1px solid var(--bg-border-strong);
   color: var(--text-secondary);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .participant-grid {

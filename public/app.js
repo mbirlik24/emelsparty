@@ -255,7 +255,7 @@ function applyState(data) {
 
 function renderHeader(data) {
   const { settings } = data;
-  document.title = settings.title || "Emel's Christmas Party";
+  document.title = settings.title || "Emel'in Noel Partisi";
   els.partyTitle.textContent = settings.title;
 
   if (els.partySubtitle) {
@@ -651,7 +651,33 @@ function closeAdminModal() {
   }
 }
 
-els.openAdminBtn.addEventListener('click', openAdminModal);
+if (els.openAdminBtn) {
+  els.openAdminBtn.addEventListener('click', openAdminModal);
+}
+
+// Secret host trigger: tap "Noel Partisi" in top nav or footer 5 times within 2.5s
+function attachSecretAdminTrigger(el) {
+  if (!el) return;
+  let tapCount = 0;
+  let resetTimer = null;
+  el.addEventListener('click', (e) => {
+    tapCount += 1;
+    clearTimeout(resetTimer);
+    if (tapCount >= 5) {
+      e.preventDefault();
+      tapCount = 0;
+      openAdminModal();
+      return;
+    }
+    resetTimer = setTimeout(() => {
+      tapCount = 0;
+    }, 2500);
+  });
+}
+
+attachSecretAdminTrigger(document.getElementById('secret-admin-trigger'));
+attachSecretAdminTrigger(document.getElementById('secret-admin-footer'));
+
 els.closeAdminBtn.addEventListener('click', closeAdminModal);
 els.adminModal.addEventListener('click', (e) => {
   if (e.target === els.adminModal) closeAdminModal();

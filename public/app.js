@@ -978,7 +978,7 @@ function initSnowfall() {
 
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(247, 243, 234, ${f.opacity})`;
+        ctx.fillStyle = `rgba(217, 45, 62, ${f.opacity * 0.35})`;
         ctx.fill();
       }
     }

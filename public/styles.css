@@ -1,58 +1,51 @@
 /* ==========================================================================
-   Emel's Christmas Party — Designed with elayadesign/ai-design-skills
-   - B1: Single typeface (Manrope) everywhere,
-         Tailwind type scale, named text styles, no italics, no ultra-bold.
-   - B2: Strict spacing tokens (0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96)
-   - B3: Tailwind radii + nested radius formula (inner = outer - gap)
-   - B4: Flat dark surfaces (#131209, #181818, #1F1F1F, #272727, #313131),
-         full 4-sided borders, zero background gradients.
-   - B5: Hero text gradient (#FFFFFF -> #9B9B9B), max-width 680px.
-   - B7: Weighted cubic-bezier(0.22, 1, 0.36, 1) motion, floating translucent nav.
-   - B11: Word-by-word scroll tagline reveal section.
+   Emel'in Noel Partisi — Snow White & Christmas Red Light Theme
+   Clean, bright, modern Scandinavian Christmas aesthetic.
    ========================================================================== */
 
 :root {
-  /* Vibrant Festive Noel Palette */
-  --bg-page: #07291e;
-  --bg-surface: #0d3b2c;
-  --bg-elevated: #124a38;
-  --bg-hover: #185c46;
-  --bg-border: #1e6b52;
-  --bg-border-strong: #298466;
+  /* Snow White & Warm Porcelain Surfaces */
+  --bg-page: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f1ec;
+  --bg-hover: #ebe6de;
+  --bg-border: #eae5dd;
+  --bg-border-strong: #ddd6cb;
 
-  /* Text Hierarchy */
-  --text-primary: #ffffff;
-  --text-secondary: #c7efe0;
-  --text-muted: #82bfa9;
+  /* Crisp Anthracite Text Hierarchy */
+  --text-primary: #141414;
+  --text-secondary: #525252;
+  --text-muted: #7a7670;
 
-  /* Vibrant Festive Accents */
-  --accent-crimson: #e63946;
-  --accent-crimson-hover: #ff4d5a;
-  --accent-gold: #ffd166;
-  --accent-mint: #4adea8;
+  /* Vibrant Christmas Red + Subtle Pine Green */
+  --accent-crimson: #d92d3e;
+  --accent-crimson-hover: #bf2232;
+  --accent-crimson-soft: #fdf0f1;
+  --accent-crimson-border: #f5c6cb;
+  --accent-pine: #1b6b4a;
 
-  /* Unwrapped Paper Card */
-  --paper-bg: #fffdf7;
-  --paper-border: #f3d999;
-  --paper-ink: #0d2b20;
-  --paper-muted: #4d6b60;
+  /* Unwrapped Secret Santa Card */
+  --paper-bg: #fff8f8;
+  --paper-border: #f3c4c9;
+  --paper-ink: #141414;
+  --paper-muted: #5c5556;
 
   /* Feedback */
-  --danger-bg: #3b131a;
-  --danger-border: #e63946;
-  --danger-text: #ffc2c7;
-  --warning-bg: #382c0e;
-  --warning-border: #ffd166;
-  --warning-text: #ffe5a3;
-  --success-bg: #0c3d2c;
-  --success-border: #4adea8;
-  --success-text: #a7f5d5;
+  --danger-bg: #fdf0f1;
+  --danger-border: #f5c2c7;
+  --danger-text: #a61c2b;
+  --warning-bg: #fff8e6;
+  --warning-border: #f3d796;
+  --warning-text: #8a5a00;
+  --success-bg: #edf7f2;
+  --success-border: #b8e3ce;
+  --success-text: #14573b;
 
-  /* Fonts: Baloo 2 (playful chunky display) + Bricolage Grotesque (vibrant geometric UI) */
+  /* Fonts */
   --font-display: 'Baloo 2', sans-serif;
   --font-sans: 'Bricolage Grotesque', sans-serif;
 
-  /* B2 Spacing Tokens */
+  /* Spacing Tokens */
   --sp-0: 0px;
   --sp-25: 2px;
   --sp-50: 4px;
@@ -65,19 +58,18 @@
   --sp-600: 48px;
   --sp-700: 64px;
   --sp-800: 80px;
-  --sp-900: 96px;
 
-  /* B3 Radii */
+  /* Radii (Nested Radius Formula: outer 24px - 8px = inner 16px) */
   --radius-sm: 6px;
   --radius-md: 8px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-2xl: 24px;
   --radius-full: 9999px;
 
-  /* B7 Motion */
+  /* Motion */
   --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-hover: 260ms;
+  --dur-hover: 240ms;
   --dur-layout: 480ms;
 }
 
@@ -154,7 +146,7 @@ body {
 .title-3 {
   font-size: 1rem;
   line-height: 1.5rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .title-4 {
@@ -216,7 +208,7 @@ body {
 }
 
 /* ==========================================================================
-   Skip Link & Ambient Canvases
+   Skip Link & Canvases
    ========================================================================== */
 
 .skip-link {
@@ -227,7 +219,7 @@ body {
   padding: var(--sp-75) var(--sp-100);
   border-radius: var(--radius-md);
   background: var(--text-primary);
-  color: var(--bg-page);
+  color: #ffffff;
   text-decoration: none;
 }
 
@@ -253,7 +245,7 @@ body {
 }
 
 /* ==========================================================================
-   B7 Floating Translucent Navigation Bar
+   Floating Translucent Navigation
    ========================================================================== */
 
 .nav-wrap {
@@ -272,10 +264,11 @@ body {
   gap: var(--sp-75);
   padding: var(--sp-75);
   border-radius: var(--radius-full);
-  background-color: rgba(13, 59, 44, 0.84);
+  background-color: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--bg-border);
+  box-shadow: 0 8px 24px -12px rgba(20, 20, 20, 0.12);
 }
 
 .nav-brand {
@@ -286,12 +279,13 @@ body {
   color: var(--text-primary);
   text-decoration: none;
   border-radius: var(--radius-full);
+  user-select: none;
 }
 
 .nav-brand svg {
   width: 16px;
   height: 16px;
-  color: var(--accent-gold);
+  color: var(--accent-crimson);
   flex-shrink: 0;
 }
 
@@ -315,16 +309,16 @@ body {
 
 .nav-link:hover {
   color: var(--text-primary);
-  background-color: var(--bg-hover);
-}
-
-.nav-link.is-active {
-  color: var(--text-primary);
   background-color: var(--bg-elevated);
 }
 
+.nav-link.is-active {
+  color: var(--accent-crimson);
+  background-color: var(--accent-crimson-soft);
+}
+
 /* ==========================================================================
-   Page Layout Container
+   Page Container & Hero
    ========================================================================== */
 
 .page-shell {
@@ -336,10 +330,6 @@ body {
   padding: var(--sp-500) var(--sp-200) var(--sp-800);
 }
 
-/* ==========================================================================
-   B5 Hero Section
-   ========================================================================== */
-
 .hero {
   display: flex;
   flex-direction: column;
@@ -348,28 +338,10 @@ body {
   padding-bottom: var(--sp-500);
 }
 
-.garland-wrap {
-  width: 100%;
-  max-width: 440px;
-  margin-bottom: var(--sp-200);
-  pointer-events: none;
-}
-
-.garland-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-xl);
-  mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 84% 76% at 50% 50%, #000 54%, transparent 100%);
-  mask-image: radial-gradient(ellipse 84% 76% at 50% 50%, #000 54%, transparent 100%);
-  opacity: 0.92;
-}
-
 .hero-title {
   margin: 0;
   max-width: 680px;
-  background: linear-gradient(90deg, #ffffff 0%, #ffd166 55%, #4adea8 100%);
+  background: linear-gradient(90deg, #141414 0%, #525252 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -396,7 +368,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-75);
-  padding: var(--sp-75) var(--sp-100);
+  padding: var(--sp-75) var(--sp-200);
   border-radius: var(--radius-full);
   background-color: var(--bg-surface);
   border: 1px solid var(--bg-border);
@@ -405,12 +377,12 @@ body {
 .meta-item svg {
   width: 15px;
   height: 15px;
-  color: var(--accent-gold);
+  color: var(--accent-crimson);
   flex-shrink: 0;
 }
 
 /* ==========================================================================
-   Countdown Chronometer (B3 Nested Radius: outer 24px - 8px gap = 16px inner)
+   Countdown Chronometer
    ========================================================================== */
 
 .countdown-section {
@@ -422,6 +394,7 @@ body {
   border-radius: var(--radius-2xl);
   background-color: var(--bg-surface);
   border: 1px solid var(--bg-border);
+  box-shadow: 0 2px 10px -4px rgba(20, 20, 20, 0.05);
 }
 
 .countdown-grid {
@@ -445,7 +418,7 @@ body {
   font-size: 2.25rem;
   line-height: 2.5rem;
   font-weight: 700;
-  color: var(--accent-gold);
+  color: var(--accent-crimson);
   font-variant-numeric: tabular-nums;
 }
 
@@ -457,19 +430,20 @@ body {
 
 .countdown-section.urgent .time-tile:last-child {
   border-color: var(--accent-crimson);
+  background-color: var(--accent-crimson-soft);
 }
 
 .draw-complete-banner {
   padding: var(--sp-300);
   border-radius: var(--radius-2xl);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--bg-border-strong);
+  background-color: var(--accent-crimson-soft);
+  border: 1px solid var(--accent-crimson-border);
   text-align: center;
 }
 
 .draw-complete-title {
   margin: 0;
-  color: var(--text-primary);
+  color: var(--accent-crimson);
 }
 
 .draw-complete-sub {
@@ -478,7 +452,7 @@ body {
 }
 
 /* ==========================================================================
-   Cards (B3/B4: Flat #181818, Full 4-Sided Border, 24px Radius & 24px Padding)
+   Cards
    ========================================================================== */
 
 .card {
@@ -487,6 +461,7 @@ body {
   border-radius: var(--radius-2xl);
   padding: var(--sp-300);
   margin-bottom: var(--sp-300);
+  box-shadow: 0 2px 10px -4px rgba(20, 20, 20, 0.05);
 }
 
 .card-header {
@@ -504,7 +479,7 @@ body {
 }
 
 /* ==========================================================================
-   Forms & Inputs (B9 Full States: Hover, Active, Focus, Error)
+   Forms & Inputs
    ========================================================================== */
 
 .form-grid {
@@ -529,7 +504,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-75);
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 .optional-tag {
@@ -569,7 +544,7 @@ textarea::placeholder {
 input:hover,
 select:hover,
 textarea:hover {
-  border-color: #444444;
+  border-color: #c5bdb0;
 }
 
 input:focus-visible,
@@ -578,27 +553,27 @@ textarea:focus-visible,
 button:focus-visible,
 a:focus-visible,
 [role='button']:focus-visible {
-  outline: 2px solid var(--accent-gold);
+  outline: 2px solid var(--accent-crimson);
   outline-offset: 2px;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: var(--accent-gold);
-  background-color: var(--bg-page);
+  border-color: var(--accent-crimson);
+  background-color: var(--bg-surface);
 }
 
 select {
   cursor: pointer;
   padding-right: var(--sp-500);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23525252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
 }
 
 select option {
-  background-color: var(--bg-surface);
+  background-color: #ffffff;
   color: var(--text-primary);
 }
 
@@ -636,7 +611,7 @@ select option {
 }
 
 /* ==========================================================================
-   Buttons (B2 Padding, B7 Motion, B9 Tactile Active)
+   Buttons
    ========================================================================== */
 
 .btn {
@@ -675,7 +650,7 @@ select option {
 
 .btn-primary {
   background-color: var(--accent-crimson);
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -683,12 +658,12 @@ select option {
 }
 
 .btn-gold {
-  background-color: var(--accent-gold);
-  color: #131209;
+  background-color: var(--text-primary);
+  color: #ffffff;
 }
 
 .btn-gold:hover:not(:disabled) {
-  background-color: #edd095;
+  background-color: #2e2e2e;
 }
 
 .btn-secondary {
@@ -709,7 +684,7 @@ select option {
 
 .btn-ghost:hover:not(:disabled) {
   color: var(--text-primary);
-  background-color: var(--bg-hover);
+  background-color: var(--bg-elevated);
 }
 
 .btn-danger {
@@ -719,7 +694,7 @@ select option {
 }
 
 .btn-danger:hover:not(:disabled) {
-  background-color: #3a1b20;
+  background-color: #fae0e3;
 }
 
 .btn-sm {
@@ -740,10 +715,10 @@ select option {
   background: none;
   border: none;
   padding: 0;
-  color: var(--text-primary);
+  color: var(--accent-crimson);
   font-family: inherit;
   font-size: inherit;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -766,9 +741,9 @@ select option {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--bg-border-strong);
-  color: var(--accent-gold);
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--accent-pine);
 }
 
 .pass-name {
@@ -788,13 +763,13 @@ select option {
   padding: var(--sp-75) var(--sp-200);
   border-radius: var(--radius-full);
   background-color: var(--bg-elevated);
-  border: 1px solid var(--bg-border-strong);
+  border: 1px solid var(--bg-border);
   color: var(--text-secondary);
 }
 
 .pass-hint-box strong {
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .pass-actions {
@@ -806,7 +781,7 @@ select option {
 }
 
 /* ==========================================================================
-   Secret Envelope & Warm Flat Paper Card
+   Secret Envelope & Reveal Card
    ========================================================================== */
 
 .reveal-stage {
@@ -828,16 +803,16 @@ select option {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--bg-border-strong);
-  color: var(--accent-gold);
+  background-color: var(--accent-crimson-soft);
+  border: 1px solid var(--accent-crimson-border);
+  color: var(--accent-crimson);
   cursor: pointer;
-  transition: transform var(--dur-layout) var(--ease-base), border-color var(--dur-hover) var(--ease-base);
+  transition: transform var(--dur-layout) var(--ease-base), background-color var(--dur-hover) var(--ease-base);
 }
 
 .envelope-emblem:hover {
   transform: translateY(-2px);
-  border-color: var(--accent-gold);
+  background-color: #fbe1e4;
 }
 
 .envelope-caption {
@@ -870,7 +845,7 @@ select option {
   max-width: 400px;
   padding: var(--sp-200);
   border-radius: var(--radius-lg);
-  background-color: #f2eadb;
+  background-color: #ffffff;
   border: 1px solid var(--paper-border);
   color: var(--paper-ink);
 }
@@ -895,23 +870,23 @@ select option {
 }
 
 .btn-paper-hide {
-  background-color: var(--paper-ink);
-  color: var(--paper-bg);
+  background-color: var(--text-primary);
+  color: #ffffff;
 }
 
 .btn-paper-hide:hover {
-  background-color: #2f2f2f;
+  background-color: #2e2e2e;
 }
 
 .btn-paper-ghost {
-  background-color: transparent;
+  background-color: #ffffff;
   color: var(--paper-muted);
   border: 1px solid var(--paper-border);
 }
 
 .btn-paper-ghost:hover {
   color: var(--paper-ink);
-  background-color: #f2eadb;
+  background-color: var(--bg-elevated);
 }
 
 @keyframes fadeUp {
@@ -940,9 +915,10 @@ select option {
 .lobby-count {
   padding: var(--sp-50) var(--sp-100);
   border-radius: var(--radius-full);
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--bg-border-strong);
-  color: var(--text-secondary);
+  background-color: var(--accent-crimson-soft);
+  border: 1px solid var(--accent-crimson-border);
+  color: var(--accent-crimson);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -962,19 +938,20 @@ select option {
   padding: var(--sp-75) var(--sp-200);
   border-radius: var(--radius-full);
   background-color: var(--bg-elevated);
-  border: 1px solid var(--bg-border-strong);
+  border: 1px solid var(--bg-border);
   color: var(--text-primary);
 }
 
 .participant-chip.is-me {
-  border-color: var(--accent-gold);
+  background-color: var(--accent-crimson-soft);
+  border-color: var(--accent-crimson-border);
 }
 
 .participant-me-tag {
-  color: var(--accent-gold);
+  color: var(--accent-crimson);
+  font-weight: 600;
 }
 
-/* B9 Empty State */
 .empty-lobby {
   padding: var(--sp-400) var(--sp-200);
   border-radius: var(--radius-xl);
@@ -982,12 +959,6 @@ select option {
   border: 1px solid var(--bg-border);
   text-align: center;
   color: var(--text-secondary);
-}
-
-/* B9 Skeleton Loading State */
-.skeleton-row {
-  display: flex;
-  gap: var(--sp-75);
 }
 
 .skeleton-pill {
@@ -1004,7 +975,7 @@ select option {
 }
 
 /* ==========================================================================
-   B11 Mandatory Tagline Reveal Section (Word-by-Word Scroll Illumination)
+   Tagline Reveal & Scroll Reveal
    ========================================================================== */
 
 .tagline-section {
@@ -1021,7 +992,7 @@ select option {
   display: inline-block;
   margin-right: 0.28em;
   color: var(--text-primary);
-  opacity: 0.28;
+  opacity: 0.24;
   transition: opacity var(--dur-layout) var(--ease-base);
 }
 
@@ -1029,7 +1000,6 @@ select option {
   opacity: 1;
 }
 
-/* B7 Scroll Reveal */
 .scroll-reveal {
   opacity: 0;
   transform: translateY(32px);
@@ -1078,9 +1048,9 @@ select option {
   z-index: 90;
   padding: var(--sp-100) var(--sp-200);
   border-radius: var(--radius-full);
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--bg-border-strong);
-  color: var(--text-primary);
+  background-color: var(--text-primary);
+  color: #ffffff;
+  box-shadow: 0 12px 28px -8px rgba(20, 20, 20, 0.35);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--dur-hover) var(--ease-base), transform var(--dur-hover) var(--ease-base);
@@ -1103,12 +1073,11 @@ select option {
   color: var(--text-muted);
 }
 
-/* Admin Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background-color: rgba(0, 0, 0, 0.76);
+  background-color: rgba(20, 20, 20, 0.45);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
@@ -1131,9 +1100,10 @@ select option {
   max-height: 90vh;
   overflow-y: auto;
   background-color: var(--bg-surface);
-  border: 1px solid var(--bg-border-strong);
+  border: 1px solid var(--bg-border);
   border-radius: var(--radius-2xl);
   padding: var(--sp-300);
+  box-shadow: 0 24px 60px -16px rgba(20, 20, 20, 0.25);
   transform: translateY(16px);
   transition: transform var(--dur-layout) var(--ease-base);
 }
@@ -1160,7 +1130,7 @@ select option {
   width: 36px;
   height: 36px;
   border-radius: var(--radius-full);
-  border: 1px solid var(--bg-border-strong);
+  border: 1px solid var(--bg-border);
   background-color: var(--bg-elevated);
   color: var(--text-secondary);
   cursor: pointer;
@@ -1210,8 +1180,8 @@ select option {
 }
 
 .preset-btn:hover {
-  color: var(--text-primary);
-  border-color: var(--accent-gold);
+  color: var(--accent-crimson);
+  border-color: var(--accent-crimson);
 }
 
 .admin-participant-list {
@@ -1267,10 +1237,6 @@ select option {
 .hidden {
   display: none !important;
 }
-
-/* ==========================================================================
-   Responsive (Checked at 390px: Zero Overflow, Clean Hierarchy)
-   ========================================================================== */
 
 @media (max-width: 600px) {
   .heading-1 {

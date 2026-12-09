@@ -816,26 +816,23 @@ select option {
   animation: fadeUp var(--dur-layout) var(--ease-base);
 }
 
-.envelope-frame {
-  width: 100%;
-  max-width: 320px;
+.envelope-emblem {
+  width: 72px;
+  height: 72px;
   border-radius: var(--radius-xl);
-  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background-color: var(--bg-elevated);
   border: 1px solid var(--bg-border-strong);
+  color: var(--accent-gold);
   cursor: pointer;
   transition: transform var(--dur-layout) var(--ease-base), border-color var(--dur-hover) var(--ease-base);
 }
 
-.envelope-frame:hover {
-  transform: translateY(-4px);
+.envelope-emblem:hover {
+  transform: translateY(-2px);
   border-color: var(--accent-gold);
-}
-
-.envelope-img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .envelope-caption {

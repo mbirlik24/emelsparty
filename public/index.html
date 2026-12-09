@@ -10,7 +10,6 @@
     />
     <meta property="og:title" content="Emel's Christmas Party" />
     <meta property="og:description" content="Yılbaşı hediye çekilişi." />
-    <meta property="og:image" content="/assets/sealed-envelope.jpg" />
     <meta name="theme-color" content="#131209" />
     <link
       rel="icon"
@@ -51,14 +50,6 @@
     <div id="top" class="page-shell">
       <!-- B5 Hero Section -->
       <header class="hero">
-        <div class="garland-wrap">
-          <img
-            src="/assets/holiday-garland.jpg"
-            alt="Noel çam dalları ve kokina çelengi"
-            class="garland-img"
-          />
-        </div>
-
         <h1 id="party-title" class="hero-title heading-1">Emel's Christmas Party</h1>
         <p id="party-subtitle" class="hero-subtitle body-3 hidden"></p>
 
@@ -280,14 +271,17 @@
           <!-- Reveal Envelope -->
           <div id="view-reveal-stage" class="card reveal-stage hidden">
             <div id="envelope-closed" class="envelope-container">
-              <div id="envelope-click-target" class="envelope-frame" role="button" tabindex="0" aria-label="Hediye zarfını aç">
-                <img
-                  src="/assets/sealed-envelope.jpg"
-                  alt="Kırmızı balmumu mühürlü yılbaşı zarfı"
-                  class="envelope-img"
-                />
+              <div id="envelope-click-target" class="envelope-emblem" role="button" tabindex="0" aria-label="Hediye zarfını aç">
+                <svg viewBox="0 0 256 256" width="32" height="32" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="32" y="80" width="192" height="48" rx="8" />
+                  <path d="M208,128v72a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V128" />
+                  <line x1="128" y1="80" x2="128" y2="208" />
+                  <path d="M128,80H88a24,24,0,1,1,24-24C112,69.25,128,80,128,80Z" />
+                  <path d="M128,80h40a24,24,0,1,0-24-24C144,69.25,128,80,128,80Z" />
+                </svg>
               </div>
               <h2 id="envelope-greeting" class="envelope-caption heading-5">Zarfın hazır</h2>
+              <p class="pass-note body-6">Etrafında kimse ekrana bakmıyorsa açabilirsin.</p>
               <button type="button" id="unwrap-btn" class="btn btn-primary button-md">
                 Zarfı aç
               </button>

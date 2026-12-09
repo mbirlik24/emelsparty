@@ -3,6 +3,14 @@
    Clean, bright, modern Scandinavian Christmas aesthetic.
    ========================================================================== */
 
+@font-face {
+  font-family: 'Agency';
+  src: url('/fonts/agency.otf') format('opentype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Snow White & Warm Porcelain Surfaces */
   --bg-page: #faf8f5;
@@ -41,8 +49,8 @@
   --success-border: #b8e3ce;
   --success-text: #14573b;
 
-  /* Fonts */
-  --font-display: 'Baloo 2', sans-serif;
+  /* Fonts: Real Agency Font for display + Bricolage Grotesque for crisp body & Turkish fallback */
+  --font-display: 'Agency', 'Bricolage Grotesque', sans-serif;
   --font-sans: 'Bricolage Grotesque', sans-serif;
 
   /* Spacing Tokens */

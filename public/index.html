@@ -6,95 +6,145 @@
     <title>Emel's Christmas Party</title>
     <meta
       name="description"
-      content="Emel's Christmas Party yılbaşı hediye çekilişi."
+      content="Emel's Christmas Party yılbaşı hediye çekilişi. İsmini ekle, geri sayımı takip et ve süre dolduğunda yalnızca senin hediye alacağın kişiyi gör."
     />
     <meta property="og:title" content="Emel's Christmas Party" />
+    <meta property="og:description" content="Yılbaşı hediye çekilişi." />
     <meta property="og:image" content="/assets/sealed-envelope.jpg" />
-    <meta name="theme-color" content="#0f201a" />
+    <meta name="theme-color" content="#131209" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131209'/%3E%3Cpath d='M16 5l2.5 8.5L27 16l-8.5 2.5L16 27l-2.5-8.5L5 16l8.5-2.5z' fill='%23E5C07B'/%3E%3C/svg%3E"
+    />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Pacifico&family=Shantell+Sans:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <a href="#stage-section" class="skip-link button-sm">İçeriğe geç</a>
     <canvas id="snow-canvas" aria-hidden="true"></canvas>
     <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-    <div class="page-shell">
+    <!-- B7 Floating Translucent Navigation -->
+    <div class="nav-wrap">
+      <nav class="floating-nav" aria-label="Ana gezinme">
+        <a href="#top" class="nav-brand title-4">
+          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M128,16a8,8,0,0,1,7.59,5.47l20.72,62.16,62.16,20.72a8,8,0,0,1,0,15.18l-62.16,20.72-20.72,62.16a8,8,0,0,1-15.18,0L99.69,140.25,37.53,119.53a8,8,0,0,1,0-15.18L99.69,83.63l20.72-62.16A8,8,0,0,1,128,16Z" />
+          </svg>
+          <span>Emel's Party</span>
+        </a>
+        <div class="nav-links">
+          <a href="#stage-section" class="nav-link title-4 is-active">Çekiliş</a>
+          <a href="#katilanlar" class="nav-link title-4">Katılanlar</a>
+          <button type="button" id="open-admin-btn" class="nav-link title-4">Yönetici</button>
+        </div>
+      </nav>
+    </div>
+
+    <div id="top" class="page-shell">
+      <!-- B5 Hero Section -->
       <header class="hero">
         <div class="garland-wrap">
           <img
             src="/assets/holiday-garland.jpg"
-            alt="Noel çam çelengi"
+            alt="Noel çam dalları ve kokina çelengi"
             class="garland-img"
           />
         </div>
 
-        <h1 id="party-title" class="hero-title">Emel's Christmas Party</h1>
-        <p id="party-subtitle" class="hero-subtitle"></p>
+        <h1 id="party-title" class="hero-title heading-1">Emel's Christmas Party</h1>
+        <p id="party-subtitle" class="hero-subtitle body-3 hidden"></p>
 
-        <div id="party-meta" class="party-meta">
-          <span id="meta-date-wrap"><span id="meta-date"></span></span>
-          <span id="meta-sep-1" class="meta-sep" aria-hidden="true">·</span>
-          <span id="meta-location-wrap"><span id="meta-location"></span></span>
-          <span id="meta-sep-2" class="meta-sep" aria-hidden="true">·</span>
-          <span id="meta-budget-wrap"><span id="meta-budget"></span></span>
+        <div id="party-meta" class="party-meta caption-2">
+          <span id="meta-date-wrap" class="meta-item">
+            <svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="40" y="40" width="176" height="176" rx="16" />
+              <line x1="176" y1="24" x2="176" y2="56" />
+              <line x1="80" y1="24" x2="80" y2="56" />
+              <line x1="40" y1="88" x2="216" y2="88" />
+            </svg>
+            <span id="meta-date"></span>
+          </span>
+          <span id="meta-location-wrap" class="meta-item">
+            <svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Z" />
+              <circle cx="128" cy="104" r="28" />
+            </svg>
+            <span id="meta-location"></span>
+          </span>
+          <span id="meta-budget-wrap" class="meta-item">
+            <svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="32" y="80" width="192" height="48" rx="8" />
+              <path d="M208,128v72a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V128" />
+              <line x1="128" y1="80" x2="128" y2="208" />
+              <path d="M128,80H88a24,24,0,1,1,24-24C112,69.25,128,80,128,80Z" />
+              <path d="M128,80h40a24,24,0,1,0-24-24C144,69.25,128,80,128,80Z" />
+            </svg>
+            <span id="meta-budget"></span>
+          </span>
         </div>
       </header>
 
       <main>
         <!-- Countdown -->
-        <section id="countdown-section" class="countdown-section" aria-label="Geri sayım">
-          <div id="countdown-active-view">
+        <section id="countdown-section" class="countdown-section" aria-label="Çekiliş geri sayımı">
+          <div id="countdown-active-view" class="countdown-shell">
             <div class="countdown-grid" role="timer" aria-live="off">
               <div class="time-tile">
                 <span id="cd-days" class="time-value">00</span>
-                <span class="time-unit">Gün</span>
+                <span class="time-unit caption-4">Gün</span>
               </div>
               <div class="time-tile">
                 <span id="cd-hours" class="time-value">00</span>
-                <span class="time-unit">Saat</span>
+                <span class="time-unit caption-4">Saat</span>
               </div>
               <div class="time-tile">
                 <span id="cd-minutes" class="time-value">00</span>
-                <span class="time-unit">Dakika</span>
+                <span class="time-unit caption-4">Dakika</span>
               </div>
               <div class="time-tile">
                 <span id="cd-seconds" class="time-value">00</span>
-                <span class="time-unit">Saniye</span>
+                <span class="time-unit caption-4">Saniye</span>
               </div>
             </div>
           </div>
 
           <div id="countdown-done-view" class="draw-complete-banner hidden">
-            <h2 class="draw-complete-title">Çekiliş Tamamlandı!</h2>
+            <h2 class="draw-complete-title heading-4">Çekiliş tamamlandı</h2>
+            <p class="draw-complete-sub body-6">Kendi zarfını aşağıdan açabilirsin.</p>
           </div>
         </section>
 
-        <div id="pending-more-alert" class="alert alert-warning hidden" role="status">
-          Çekiliş için en az 2 kişi gerekiyor.
+        <div id="pending-more-alert" class="alert alert-warning body-6 hidden" role="status">
+          Çekilişin başlaması için en az iki katılımcı gerekiyor.
         </div>
 
-        <!-- Stage -->
-        <section id="stage-section">
+        <!-- Primary Action Stage -->
+        <section id="stage-section" aria-label="Çekiliş katılımı">
           <!-- Join Form -->
           <div id="view-join" class="card hidden">
-            <h2 class="card-title">Çekilişe Katıl</h2>
-            <div id="join-error" class="alert alert-error hidden" role="alert"></div>
+            <div class="card-header">
+              <h2 class="card-title heading-5">Çekilişe katıl</h2>
+            </div>
+
+            <div id="join-error" class="alert alert-error body-6 hidden" role="alert"></div>
 
             <form id="join-form" class="form-grid" novalidate>
               <div class="form-row-2">
                 <div class="field">
-                  <label for="join-name">İsmin</label>
+                  <label for="join-name" class="title-4">İsmin</label>
                   <input
                     type="text"
                     id="join-name"
                     name="name"
-                    placeholder="Örn. Ayşe"
+                    placeholder="Örn. Ayşe Yılmaz"
                     autocomplete="name"
                     maxlength="40"
                     required
@@ -102,7 +152,7 @@
                 </div>
 
                 <div class="field">
-                  <label for="join-pin">Gizli PIN (4–6 rakam)</label>
+                  <label for="join-pin" class="title-4">Gizli PIN (4 ile 6 rakam)</label>
                   <div class="input-wrap">
                     <input
                       type="password"
@@ -116,10 +166,10 @@
                       autocomplete="new-password"
                       required
                     />
-                    <button type="button" id="toggle-join-pin" class="pin-toggle" aria-label="PIN göster">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                        <circle cx="12" cy="12" r="3"></circle>
+                    <button type="button" id="toggle-join-pin" class="pin-toggle" aria-label="PIN kodunu göster">
+                      <svg viewBox="0 0 256 256" width="18" height="18" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Z" />
+                        <circle cx="128" cy="128" r="32" />
                       </svg>
                     </button>
                   </div>
@@ -127,66 +177,74 @@
               </div>
 
               <div class="field">
-                <label for="join-wish">
-                  <span>Hediye İpucu</span>
-                  <span class="optional-tag">isteğe bağlı</span>
+                <label for="join-wish" class="title-4">
+                  <span>Hediye ipucu</span>
+                  <span class="optional-tag caption-4">İsteğe bağlı</span>
                 </label>
                 <input
                   type="text"
                   id="join-wish"
                   name="wishHint"
-                  placeholder="Örn. Kahve, kokulu mum, kitap..."
+                  placeholder="Filtre kahve, kokulu mum, polisiye kitap"
                   maxlength="140"
                 />
               </div>
 
-              <button type="submit" id="join-submit-btn" class="btn btn-primary btn-full">
-                Katıl
+              <button type="submit" id="join-submit-btn" class="btn btn-primary btn-full button-md">
+                Çekilişe katıl
               </button>
             </form>
 
-            <p class="form-footer-link">
-              Zaten katıldın mı?
-              <button type="button" id="switch-to-login-btn" class="text-link">PIN ile gir</button>
+            <p class="form-footer-link caption-2">
+              Daha önce katıldın mı?
+              <button type="button" id="switch-to-login-btn" class="text-link">PIN ile giriş yap</button>
             </p>
           </div>
 
           <!-- Waiting Pass -->
           <div id="view-waiting-pass" class="card pass-card hidden">
-            <h2 id="pass-greeting" class="pass-name">Listedesin!</h2>
-            <p class="pass-note">
-              Süre bitince sana çıkan kişi burada açılacak.
+            <div class="pass-emblem" aria-hidden="true">
+              <svg viewBox="0 0 256 256" width="22" height="22" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="40 144 96 200 224 72" />
+              </svg>
+            </div>
+            <h2 id="pass-greeting" class="pass-name heading-5">Listedesin</h2>
+            <p class="pass-note body-6">
+              Süre dolduğunda yalnızca senin hediye alacağın kişi burada açılacak.
             </p>
-            <div id="pass-wish-wrap" class="pass-hint-box hidden">
-              İpucun: <strong id="pass-wish-text"></strong>
+            <div id="pass-wish-wrap" class="pass-hint-box caption-2 hidden">
+              Hediye ipucun: <strong id="pass-wish-text"></strong>
             </div>
 
             <div class="pass-actions">
-              <button type="button" id="pass-share-btn" class="btn btn-secondary btn-sm">
-                Linki Kopyala
+              <button type="button" id="pass-share-btn" class="btn btn-secondary btn-sm button-sm">
+                Linki kopyala
               </button>
-              <button type="button" id="pass-logout-btn" class="btn btn-ghost btn-sm">
-                Çıkış
+              <button type="button" id="pass-logout-btn" class="btn btn-ghost btn-sm button-sm">
+                Çıkış yap
               </button>
             </div>
           </div>
 
-          <!-- PIN Login -->
+          <!-- PIN Sign-In -->
           <div id="view-pin-login" class="card hidden">
-            <h2 id="login-card-title" class="card-title">Zarfını Aç</h2>
-            <div id="login-error" class="alert alert-error hidden" role="alert"></div>
+            <div class="card-header">
+              <h2 id="login-card-title" class="card-title heading-5">Zarfını aç</h2>
+            </div>
+
+            <div id="login-error" class="alert alert-error body-6 hidden" role="alert"></div>
 
             <form id="login-form" class="form-grid" novalidate>
               <div class="form-row-2">
                 <div class="field">
-                  <label for="login-name-select">İsmin</label>
+                  <label for="login-name-select" class="title-4">İsmin</label>
                   <select id="login-name-select" name="name" required>
-                    <option value="">Seç...</option>
+                    <option value="">İsmini seç</option>
                   </select>
                 </div>
 
                 <div class="field">
-                  <label for="login-pin">PIN Kodun</label>
+                  <label for="login-pin" class="title-4">PIN kodun</label>
                   <div class="input-wrap">
                     <input
                       type="password"
@@ -199,62 +257,62 @@
                       autocomplete="current-password"
                       required
                     />
-                    <button type="button" id="toggle-login-pin" class="pin-toggle" aria-label="PIN göster">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                        <circle cx="12" cy="12" r="3"></circle>
+                    <button type="button" id="toggle-login-pin" class="pin-toggle" aria-label="PIN kodunu göster">
+                      <svg viewBox="0 0 256 256" width="18" height="18" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Z" />
+                        <circle cx="128" cy="128" r="32" />
                       </svg>
                     </button>
                   </div>
                 </div>
               </div>
 
-              <button type="submit" id="login-submit-btn" class="btn btn-primary btn-full">
-                <span id="login-submit-label">Zarfımı Aç</span>
+              <button type="submit" id="login-submit-btn" class="btn btn-primary btn-full button-md">
+                <span id="login-submit-label">Zarfımı aç</span>
               </button>
             </form>
 
-            <p id="back-to-join-wrap" class="form-footer-link hidden">
-              <button type="button" id="switch-to-join-btn" class="text-link">Yeni kayıt</button>
+            <p id="back-to-join-wrap" class="form-footer-link caption-2 hidden">
+              <button type="button" id="switch-to-join-btn" class="text-link">Yeni katılımcı olarak kaydol</button>
             </p>
           </div>
 
           <!-- Reveal Envelope -->
           <div id="view-reveal-stage" class="card reveal-stage hidden">
             <div id="envelope-closed" class="envelope-container">
-              <div id="envelope-click-target" class="envelope-frame" role="button" tabindex="0" aria-label="Zarfı aç">
+              <div id="envelope-click-target" class="envelope-frame" role="button" tabindex="0" aria-label="Hediye zarfını aç">
                 <img
                   src="/assets/sealed-envelope.jpg"
-                  alt="Mühürlü yılbaşı zarfı"
+                  alt="Kırmızı balmumu mühürlü yılbaşı zarfı"
                   class="envelope-img"
                 />
               </div>
-              <h2 id="envelope-greeting" class="envelope-caption">Zarfın hazır!</h2>
-              <button type="button" id="unwrap-btn" class="btn btn-primary">
-                Zarfı Aç
+              <h2 id="envelope-greeting" class="envelope-caption heading-5">Zarfın hazır</h2>
+              <button type="button" id="unwrap-btn" class="btn btn-primary button-md">
+                Zarfı aç
               </button>
-              <button type="button" id="reveal-switch-user-btn" class="btn btn-ghost btn-sm">
-                Başka kişi
+              <button type="button" id="reveal-switch-user-btn" class="btn btn-ghost btn-sm button-sm">
+                Başka kişi olarak kontrol et
               </button>
             </div>
 
             <div id="envelope-opened" class="letterpress-card hidden" aria-live="polite">
-              <p class="letterpress-kicker">Hediye alacağın kişi</p>
-              <h2 id="recipient-name" class="letterpress-recipient"></h2>
+              <p class="letterpress-kicker title-4">Hediye alacağın kişi</p>
+              <h2 id="recipient-name" class="letterpress-recipient heading-3"></h2>
 
               <div id="recipient-wish-wrap" class="letterpress-wish hidden">
-                <span class="letterpress-wish-label">Hediye İpucu</span>
-                <span id="recipient-wish-text"></span>
+                <span class="letterpress-wish-label caption-4">Hediye ipucu</span>
+                <span id="recipient-wish-text" class="body-5"></span>
               </div>
 
-              <p id="letterpress-meta" class="letterpress-meta"></p>
+              <p id="letterpress-meta" class="letterpress-meta caption-2"></p>
 
               <div class="letterpress-actions">
-                <button type="button" id="hide-card-btn" class="btn btn-paper-hide btn-sm">
-                  Gizle
+                <button type="button" id="hide-card-btn" class="btn btn-paper-hide btn-sm button-sm">
+                  Ekranı gizle
                 </button>
-                <button type="button" id="opened-logout-btn" class="btn btn-paper-ghost btn-sm">
-                  Çıkış
+                <button type="button" id="opened-logout-btn" class="btn btn-paper-ghost btn-sm button-sm">
+                  Çıkış yap
                 </button>
               </div>
             </div>
@@ -262,23 +320,32 @@
         </section>
 
         <!-- Participants -->
-        <section class="card" aria-label="Katılanlar">
+        <section id="katilanlar" class="card scroll-reveal" aria-label="Katılanlar">
           <div class="lobby-header">
-            <h2 class="card-title">Katılanlar</h2>
-            <span id="participant-count-badge" class="lobby-count">0</span>
+            <h2 class="card-title heading-5">Katılanlar</h2>
+            <span id="participant-count-badge" class="lobby-count caption-4">0</span>
           </div>
 
-          <ul id="participant-list" class="participant-grid"></ul>
-          <div id="empty-lobby" class="empty-lobby hidden">
-            Henüz kimse katılmadı.
+          <ul id="participant-list" class="participant-grid">
+            <li class="skeleton-pill" aria-hidden="true"></li>
+            <li class="skeleton-pill" aria-hidden="true"></li>
+          </ul>
+          <div id="empty-lobby" class="empty-lobby body-6 hidden">
+            Henüz kimse katılmadı. İlk ismini ekleyen sen ol.
           </div>
+        </section>
+
+        <!-- B11 Mandatory Tagline Reveal Section -->
+        <section id="tagline-section" class="tagline-section" aria-label="Çekiliş özeti">
+          <p id="tagline-reveal" class="tagline-text heading-3">
+            İsmini bırak, geri sayımı izle. Süre dolduğunda yalnızca senin hediye alacağın kişi açılır.
+          </p>
         </section>
       </main>
 
-      <footer class="site-footer">
-        <button type="button" id="open-admin-btn" class="btn btn-ghost btn-sm">
-          Yönetici
-        </button>
+      <footer class="site-footer caption-2">
+        <span>Emel's Christmas Party</span>
+        <span>Mutlu Noeller ve iyi yıllar</span>
       </footer>
     </div>
 
@@ -286,117 +353,117 @@
     <div id="admin-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
       <div class="modal-panel">
         <div class="modal-header">
-          <h2 id="admin-modal-title" class="modal-title">Yönetici Paneli</h2>
+          <h2 id="admin-modal-title" class="modal-title heading-5">Yönetici paneli</h2>
           <button type="button" id="close-admin-btn" class="modal-close" aria-label="Kapat">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
+            <svg viewBox="0 0 256 256" width="16" height="16" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="200" y1="56" x2="56" y2="200" />
+              <line x1="200" y1="200" x2="56" y2="56" />
             </svg>
           </button>
         </div>
 
         <div id="admin-auth-view">
-          <div id="admin-auth-error" class="alert alert-error hidden" role="alert"></div>
+          <div id="admin-auth-error" class="alert alert-error body-6 hidden" role="alert"></div>
           <form id="admin-login-form" class="form-grid">
             <div class="field">
-              <label for="admin-password-input">Şifre</label>
+              <label for="admin-password-input" class="title-4">Yönetici şifresi</label>
               <input
                 type="password"
                 id="admin-password-input"
-                placeholder="Yönetici şifresi"
+                placeholder="Şifreyi gir"
                 autocomplete="current-password"
                 required
               />
             </div>
-            <button type="submit" id="admin-login-btn" class="btn btn-gold btn-full">
-              Giriş Yap
+            <button type="submit" id="admin-login-btn" class="btn btn-gold btn-full button-md">
+              Giriş yap
             </button>
           </form>
         </div>
 
         <div id="admin-dashboard-view" class="hidden">
-          <div id="admin-storage-badge" class="storage-badge"></div>
-          <div id="admin-feedback" class="alert hidden" role="status"></div>
+          <div id="admin-storage-badge" class="storage-badge caption-4"></div>
+          <div id="admin-feedback" class="alert body-6 hidden" role="status"></div>
 
           <div class="share-bar">
-            <button type="button" id="admin-copy-link-btn" class="btn btn-gold btn-sm">
-              Linki Kopyala
+            <button type="button" id="admin-copy-link-btn" class="btn btn-gold btn-sm button-sm">
+              Linki kopyala
             </button>
-            <a id="admin-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-              WhatsApp
+            <a id="admin-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm button-sm">
+              WhatsApp ile paylaş
             </a>
           </div>
 
           <div class="admin-section">
-            <h3 class="admin-section-title">Parti &amp; Süre</h3>
+            <h3 class="admin-section-title title-3">Parti bilgileri ve süre</h3>
             <form id="admin-settings-form" class="form-grid">
               <div class="field">
-                <label for="adm-title">Başlık</label>
+                <label for="adm-title" class="title-4">Başlık</label>
                 <input type="text" id="adm-title" maxlength="80" required />
               </div>
 
               <div class="field">
-                <label for="adm-subtitle">Kısa Not (isteğe bağlı)</label>
+                <label for="adm-subtitle" class="title-4">Kısa not (isteğe bağlı)</label>
                 <textarea id="adm-subtitle" rows="2" maxlength="260"></textarea>
               </div>
 
               <div class="form-row-2">
                 <div class="field">
-                  <label for="adm-party-date">Tarih</label>
+                  <label for="adm-party-date" class="title-4">Tarih</label>
                   <input type="text" id="adm-party-date" maxlength="80" placeholder="27 Aralık · 20:00" />
                 </div>
                 <div class="field">
-                  <label for="adm-budget">Bütçe</label>
+                  <label for="adm-budget" class="title-4">Bütçe</label>
                   <input type="text" id="adm-budget" maxlength="60" placeholder="750 TL" />
                 </div>
               </div>
 
               <div class="field">
-                <label for="adm-location">Mekan</label>
+                <label for="adm-location" class="title-4">Mekan</label>
                 <input type="text" id="adm-location" maxlength="120" placeholder="İsteğe bağlı" />
               </div>
 
               <div class="field">
-                <label for="adm-draw-at">Çekiliş Zamanı</label>
+                <label for="adm-draw-at" class="title-4">Çekiliş zamanı</label>
                 <input type="datetime-local" id="adm-draw-at" required />
                 <div class="preset-row">
-                  <button type="button" class="preset-btn" data-preset="5m">+5 dk</button>
-                  <button type="button" class="preset-btn" data-preset="1h">+1 saat</button>
-                  <button type="button" class="preset-btn" data-preset="tonight">Bu Akşam 21:00</button>
-                  <button type="button" class="preset-btn" data-preset="tomorrow">Yarın 20:00</button>
+                  <button type="button" class="preset-btn caption-4" data-preset="5m">+5 dk</button>
+                  <button type="button" class="preset-btn caption-4" data-preset="1h">+1 saat</button>
+                  <button type="button" class="preset-btn caption-4" data-preset="tonight">Bu akşam 21:00</button>
+                  <button type="button" class="preset-btn caption-4" data-preset="tomorrow">Yarın 20:00</button>
                 </div>
               </div>
 
-              <button type="submit" id="admin-save-btn" class="btn btn-primary btn-full">
-                Kaydet
+              <button type="submit" id="admin-save-btn" class="btn btn-primary btn-full button-md">
+                Ayarları kaydet
               </button>
             </form>
           </div>
 
           <div class="admin-section">
-            <h3 class="admin-section-title">Çekiliş</h3>
+            <h3 class="admin-section-title title-3">Çekiliş kontrolü</h3>
             <div class="admin-controls-row">
-              <button type="button" id="admin-draw-now-btn" class="btn btn-gold btn-sm">
-                Şimdi Çek
+              <button type="button" id="admin-draw-now-btn" class="btn btn-gold btn-sm button-sm">
+                Şimdi çek
               </button>
-              <button type="button" id="admin-reset-draw-btn" class="btn btn-secondary btn-sm">
+              <button type="button" id="admin-reset-draw-btn" class="btn btn-secondary btn-sm button-sm">
                 Sıfırla
               </button>
-              <button type="button" id="admin-clear-all-btn" class="btn btn-danger btn-sm">
-                Listeyi Sil
+              <button type="button" id="admin-clear-all-btn" class="btn btn-danger btn-sm button-sm">
+                Listeyi temizle
               </button>
             </div>
           </div>
 
           <div class="admin-section">
-            <h3 class="admin-section-title">Katılanlar (<span id="admin-count">0</span>)</h3>
+            <h3 class="admin-section-title title-3">Katılanlar (<span id="admin-count">0</span>)</h3>
             <ul id="admin-participant-list" class="admin-participant-list"></ul>
           </div>
         </div>
       </div>
     </div>
 
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="toast" class="toast body-5" role="status" aria-live="polite"></div>
 
     <script type="module" src="/app.js"></script>
   </body>

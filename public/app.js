@@ -1027,10 +1027,80 @@ function launchConfetti() {
 }
 
 /* ==========================================================================
+   B7 Scroll Reveals & B11 Word-by-Word Tagline Reveal
+   ========================================================================== */
+
+function initScrollEffects() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // B7: Scroll reveals (once)
+  const revealEls = document.querySelectorAll('.scroll-reveal');
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  }
+
+  // B11: Word-by-word tagline illumination on scroll (rAF-throttled)
+  const taglineEl = document.getElementById('tagline-reveal');
+  if (!taglineEl) return;
+
+  const words = taglineEl.textContent.trim().split(/\s+/);
+  taglineEl.textContent = '';
+  const spans = words.map((word) => {
+    const span = document.createElement('span');
+    span.className = reducedMotion ? 'reveal-word is-lit' : 'reveal-word';
+    span.textContent = word;
+    taglineEl.appendChild(span);
+    return span;
+  });
+
+  if (reducedMotion) return;
+
+  let rafPending = false;
+  function updateTagline() {
+    rafPending = false;
+    const rect = taglineEl.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    // Progress from 0 (when element enters bottom 92% of viewport) to 1 (at 42% of viewport)
+    const start = vh * 0.92;
+    const end = vh * 0.42;
+    const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+    const litCount = Math.floor(progress * (spans.length + 1));
+    for (let i = 0; i < spans.length; i++) {
+      spans[i].classList.toggle('is-lit', i < litCount);
+    }
+  }
+
+  function onScroll() {
+    if (!rafPending) {
+      rafPending = true;
+      requestAnimationFrame(updateTagline);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateTagline();
+}
+
+/* ==========================================================================
    Bootstrap
    ========================================================================== */
 
 initSnowfall();
+initScrollEffects();
 refreshState();
 setInterval(updateCountdownDigits, 250);
 setInterval(() => {

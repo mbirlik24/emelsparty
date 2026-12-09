@@ -1,6 +1,6 @@
 /* ==========================================================================
    Emel's Christmas Party — Designed with elayadesign/ai-design-skills
-   - B1: Single primary typeface (Manrope) + Geist Mono for numeric timer/PIN
+   - B1: Single typeface (Manrope) everywhere,
          Tailwind type scale, named text styles, no italics, no ultra-bold.
    - B2: Strict spacing tokens (0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96)
    - B3: Tailwind radii + nested radius formula (inner = outer - gap)
